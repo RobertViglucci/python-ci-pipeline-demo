@@ -1,6 +1,12 @@
+from fastapi import FastAPI
+
+app = FastAPI()
+
+
 def add_numbers(a, b):
     return a + b
 
 
-if __name__ == "__main__":
-    print(add_numbers(2, 3))
+@app.get("/add")
+def add(a: int, b: int):
+    return {"result": add_numbers(a, b)}
